@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GREEN-API Test Page</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="api-panel" aria-label="GREEN-API method form">
+        <div class="controls">
+          <input
+            id="idInstance"
+            class="field"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="idInstance"
+          />
+          <input
+            id="apiTokenInstance"
+            class="field"
+            type="password"
+            autocomplete="off"
+            placeholder="ApiTokenInstance"
+          />
+
+          <button class="action-button" type="button" data-method="getSettings">
+            getSettings
+          </button>
+          <button class="action-button" type="button" data-method="getStateInstance">
+            getStateInstance
+          </button>
+
+          <div class="method-group" aria-label="sendMessage fields">
+            <input
+              id="messageChatId"
+              class="field"
+              type="text"
+              autocomplete="off"
+              placeholder="chatId"
+            />
+            <textarea
+              id="messageText"
+              class="field textarea-input"
+              rows="4"
+              placeholder="message"
+            ></textarea>
+            <button class="action-button" type="button" data-method="sendMessage">
+              sendMessage
+            </button>
+          </div>
+
+          <div class="method-group" aria-label="sendFileByUrl fields">
+            <input
+              id="fileChatId"
+              class="field"
+              type="text"
+              autocomplete="off"
+              placeholder="chatId"
+            />
+            <input
+              id="urlFile"
+              class="field"
+              type="url"
+              autocomplete="off"
+              placeholder="urlFile"
+            />
+            <input
+              id="fileName"
+              class="field"
+              type="text"
+              autocomplete="off"
+              placeholder="fileName"
+            />
+            <textarea
+              id="caption"
+              class="field textarea-input"
+              rows="3"
+              placeholder="caption"
+            ></textarea>
+            <button class="action-button" type="button" data-method="sendFileByUrl">
+              sendFileByUrl
+            </button>
+          </div>
+        </div>
+
+        <div class="response-panel">
+          <label class="response-label" for="responseOutput">Ответ:</label>
+          <textarea
+            id="responseOutput"
+            class="response-output"
+            readonly
+            spellcheck="false"
+            placeholder="{ }"
+          ></textarea>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

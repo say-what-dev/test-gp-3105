@@ -1,0 +1,170 @@
+:root {
+  --bg: #f5f7f6;
+  --panel: #ffffff;
+  --text: #202124;
+  --muted: #6f7377;
+  --border: #d9dedb;
+  --border-strong: #aeb6b1;
+  --accent: #19a440;
+  --accent-dark: #128233;
+  --danger: #be2d2d;
+  --shadow: 0 16px 40px rgba(24, 35, 29, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+  font-family:
+    Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.page {
+  width: min(100%, 1040px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.api-panel {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding: 32px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.controls,
+.method-group {
+  display: grid;
+  gap: 12px;
+}
+
+.method-group {
+  margin-top: 24px;
+}
+
+.field,
+.response-output {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  color: var(--text);
+  background: #fff;
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.field {
+  min-height: 38px;
+  padding: 9px 11px;
+  font-size: 14px;
+}
+
+.textarea-input {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.field:focus,
+.response-output:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(25, 164, 64, 0.15);
+}
+
+.field::placeholder,
+.response-output::placeholder {
+  color: var(--muted);
+}
+
+.action-button {
+  min-height: 42px;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: #17251c;
+  background: #f8faf9;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.action-button:hover:not(:disabled) {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.action-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.action-button:disabled {
+  cursor: wait;
+  color: var(--muted);
+  background: #edf1ef;
+}
+
+.response-panel {
+  min-width: 0;
+}
+
+.response-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #29312c;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.response-output {
+  min-height: 620px;
+  padding: 14px;
+  resize: vertical;
+  font-family:
+    "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+.has-error {
+  border-color: var(--danger);
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 20px 12px;
+  }
+
+  .api-panel {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 18px;
+  }
+
+  .response-output {
+    min-height: 360px;
+  }
+}
